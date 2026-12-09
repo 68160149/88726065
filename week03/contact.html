@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ติดต่อเรา</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px 30px;
+      color: #000;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+
+    /* กรอบฟอร์มหลัก */
+    fieldset {
+      border: 1.5px solid #888;
+      padding: 20px 25px;
+      max-width: 550px;
+      /* จัดเรียง Label ซ้าย - Input ขวา แบบ 2 คอลัมน์ */
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 14px 10px;
+      align-items: start;
+    }
+
+    legend {
+      padding: 0 8px;
+      font-size: 16px;
+    }
+
+    label {
+      padding-top: 5px; /* จัดให้ตัวหนังสือตรงกับกึ่งกลางช่องกรอก */
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 15px;
+      padding: 5px 8px;
+      border: 1.5px solid #767676;
+      border-radius: 2px;
+      width: 240px;
+      box-sizing: border-box;
+    }
+
+    select {
+      width: 160px; /* ช่องเลือกหัวข้อสั้นกว่าช่องอื่นตามแบบ */
+      background-color: #fff;
+    }
+
+    textarea {
+      width: 100%;
+      max-width: 320px;
+      resize: vertical;
+    }
+
+    /* กลุ่มปุ่มกดให้อยู่ตรงแนวเดียวกับช่องกรอก (คอลัมน์ที่ 2) */
+    .button-group {
+      grid-column: 2;
+      display: flex;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 15px;
+      padding: 6px 22px;
+      background-color: #efefef;
+      border: 1px solid #767676;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #e2e2e2;
+    }
+
+    button[type="button"] {
+      padding: 6px 12px; /* ปุ่มกากบาททรงสี่เหลี่ยมจัตุรัส */
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <h1>ติดต่อเรา</h1>
+    <form action="#" method="POST">
+      <fieldset>
+        <legend>แบบฟอร์มติดต่อ</legend>
+
+        <label for="name">ชื่อ</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="email">อีเมล</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="topic">หัวข้อ</label>
+        <select id="topic" name="topic">
+          <option value="question">สอบถามทั่วไป</option>
+          <option value="complaint">แจ้งปัญหา</option>
+        </select>
+
+        <label for="phone">เบอร์โทรศัพท์</label>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          placeholder="0812345678"
+          pattern="0[0-9]{9}"
+          maxlength="10"
+          required
+        />
+        
+        <label for="message">ข้อความ</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <div class="button-group">
+          <button type="submit">ส่งข้อความ</button>
+          <button type="button" aria-label="ปิดแบบฟอร์มติดต่อ">×</button>
+        </div>
+      </fieldset>
+    </form>
+  </main>
+
+</body>
+</html>
